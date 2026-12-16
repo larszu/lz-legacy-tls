@@ -91,6 +91,13 @@ python3 host/legacy_tls_bridge.py https://encoder:8443 --listen 9000
 - Chrome 116+ or another Chromium browser.
 - Windows: the bridge runs (`python legacy_tls_bridge.py <host>`); the installer for the extension helper is not written yet.
 
+## Troubleshooting
+
+- **Popup says *Helfer fehlt* / "Native messaging host not found":** run `./install.sh` again and restart Chrome completely, once. If you repacked the extension under another ID, run `./install.sh <your-id>`.
+- **Device does not answer (timeout, connection refused):** check address and port in a browser, or run the bridge directly: `python3 host/legacy_tls_bridge.py <address>`. It prints a warning if the device is not reachable.
+- **Handshake fails although the bridge runs:** the device probably speaks something even older (SSLv3, RC4), which the local OpenSSL/LibreSSL cannot do. The OpenSSL version is shown in the popup settings under diagnostics (*TLS-Bibliothek*) and printed by `./install.sh` (`ssl: ...`).
+- **Port already in use:** `--listen 0` picks a free port.
+
 ## Tests
 
 ```sh
@@ -110,6 +117,8 @@ The tests start a real TLS-1.0-only HTTPS server and drive it through the bridge
 3. Beim TLS-Fehler auf das Symbol klicken → **Über die Brücke öffnen**.
 
 Das Popup zeigt oben den Status des Helfers, darunter die Geräte mit Live-Zählern (Anfragen, Datenmenge, Fehler) und ein Aktivitätsprotokoll. Über das Zahnrad: *Automatisch umleiten*, Darstellung Auto/Hell/Dunkel, Diagnose, *Helfer neu verbinden*, *Alle Brücken beenden*. Bekannte Geräte werden beim nächsten TLS-Fehler direkt umgeleitet; jedes Gerät bekommt einen eigenen Namen (`192-168-2-3.localhost`), damit sich die Anmeldungen verschiedener Geräte nicht stören.
+
+Bei Problemen (Helfer fehlt, Gerät antwortet nicht, Port belegt) hilft der Abschnitt [Troubleshooting](#troubleshooting).
 
 Der Helfer lauscht nur auf 127.0.0.1, lehnt Anfragen fremder Webseiten ab und prüft keine Gerätezertifikate.
 
