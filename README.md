@@ -8,6 +8,22 @@ Encoders, KVMs, switches, cameras and UPS cards often still speak only TLS 1.0/1
 Chrome ──http──▶ 127.0.0.1:<port> ──TLS 1.0 / AES-SHA──▶ device:443
 ```
 
+## Screenshots
+
+Captured with a local test server on `127.0.0.1` that only speaks TLS 1.0 (German browser and popup).
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/chrome-error-dark.webp"><img src="docs/chrome-error-light.webp" width="560" alt="Chrome: ERR_SSL_VERSION_OR_CIPHER_MISMATCH for a TLS 1.0 device"></picture>
+
+*Chrome refuses the device.*
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/popup-detected-dark.webp"><img src="docs/popup-detected-light.webp" width="300" alt="Popup: outdated TLS detected, open via bridge"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="docs/popup-dark.webp"><img src="docs/popup-light.webp" width="300" alt="Popup: device with TLSv1, live counters and activity log"></picture>
+
+*The popup offers the bridge; afterwards it shows the device with TLS version, live counters and every request.*
+
+<img src="docs/via-bridge.webp" width="560" alt="Example device web interface opened through the bridge">
+
+*The same page through the bridge, at `http://127-0-0-1-9443.localhost:<port>/status`.*
+
 ## Parts
 
 | Part | What it does |
