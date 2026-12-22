@@ -34,6 +34,9 @@ Captured with a local test server on `127.0.0.1` that only speaks TLS 1.0 (Germa
 
 A browser extension cannot open raw TLS sockets itself, so the helper is required.
 
+The four icons in `extension/icons/` are rendered from the shared icon family in
+[larszu/lz-icons](https://github.com/larszu/lz-icons) (product key `lz-legacy-tls`) — do not redraw them.
+
 ## Install
 
 ```sh
