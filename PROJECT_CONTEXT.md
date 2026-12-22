@@ -42,6 +42,7 @@ Stand 2026-12-16 · erzeugt aus Issues, PRs, Doku, git log, Memory (keine Chats)
 
 ## Abhängigkeiten zu anderen LZ-Repos
 - Haivision-KB-Anlage als realer Testfall (Memory: haivision-kb-mini); sonst keine Codeabhängigkeit.
+- larszu/lz-icons liefert die vier Erweiterungs-Icons (Produktschlüssel `lz-legacy-tls`); hier nur kopiert, nie gezeichnet.
 
 ## Offene Punkte (Issues)
 - Keine offenen Issues oder PRs. #4 (Troubleshooting) 2026-12-16 geschlossen.
