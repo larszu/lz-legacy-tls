@@ -1,5 +1,7 @@
 # LZ Legacy TLS
 
+[Installation guide](https://legacy-tls.zumpelars.de/en/#installieren) · Free to use. Installation is currently from source.
+
 **Open old device web interfaces that modern browsers refuse.**
 
 Encoders, KVMs, switches, cameras and UPS cards often still speak only TLS 1.0/1.1 with CBC-SHA1 ciphers. Chrome answers with `ERR_SSL_VERSION_OR_CIPHER_MISMATCH` and there is no flag left to allow it. LZ Legacy TLS puts a tiny local bridge in between: the browser talks plain HTTP to `127.0.0.1`, the bridge talks whatever TLS the device still accepts.
